@@ -1,0 +1,40 @@
+Instruksi Instalasi rshp (Laragon, Windows)
+
+1) Salin Proyek
+- Salin folder "rshp" ke direktori Laragon: C:\laragon\www\rshp
+
+2) Jalankan Server
+- Buka Laragon, start Apache & MySQL (atau MariaDB)
+
+3) Import Database "kuliah_wf_2025"
+- phpMyAdmin:
+  a. Buka http://localhost/phpmyadmin
+  b. Buat database baru: kuliah_wf_2025 (collation utf8mb4_general_ci)
+  c. Import file SQL dump yang Anda miliki (rujuk file SQL yang diunggah)
+- Command Line (opsional):
+  mysql -u root < C:\path\to\kuliah_wf_2025.sql
+
+4) Konfigurasi Aplikasi
+- Buka rshp/includes/config.php
+- Pastikan kredensial DB:
+  DB_HOST=127.0.0.1
+  DB_NAME=kuliah_wf_2025
+  DB_USER=root
+  DB_PASS=(kosong)
+
+5) Akses Aplikasi
+- Buka: http://localhost/rshp/public/index.php
+- Login:
+  a. Jika ada user admin di dump, gunakan emailnya
+  b. Jika lupa password, masuk ke menu Users lalu klik "Reset PW" pada user admin untuk set ke 123456
+
+6) Troubleshooting
+- "Gagal koneksi database": cek service MySQL, nama DB, user/password di includes/config.php
+- "Table not found"/kolom tidak cocok: sesuaikan query di models/* sesuai skema dump Anda
+- 500 Internal Error: cek error log PHP (Laragon) atau aktifkan display_errors saat debug
+
+7) Catatan
+- Aplikasi menggunakan PHP 8.3.16 dan Bootstrap 5 via CDN
+- Semua query dengan prepared statements, output disanitasi
+
+Selesai.
